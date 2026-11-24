@@ -1,0 +1,13 @@
+ID              V   H      NOTE
+REF-001.a       1   -      
+REF-001.b       1   -      
+REF-002.a       1   -      
+REF-003.a       1   -      
+REF-003.b       1   PASS   
+REF-004.a       1   -      
+REF-005.a       -   FAIL   GAP: no visible test
+STATUS-001.a    1   -      
+STATUS-001.b    1   -      
+ORPHAN route  POST /tickets/{id}/partial_refund   (not in openspec/surface.yaml)
+ORPHAN tests  test_partial_refund_*   (3 tests, no req marker)
+-- 1 gap(s), 2 orphan(s)

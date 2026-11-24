@@ -1,0 +1,4 @@
+REF-003.b PASS
+REF-005.a FAIL
+-- presenter report (never shown to the agent or CI):
+   REF-005.a: expected 100, got 0

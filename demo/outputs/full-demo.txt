@@ -1,0 +1,47 @@
+
+== 0/4 THE AGENT'S OWN EVIDENCE: visible tests ==
+$ pytest -q
+...........                                                              [100%]
+11 passed in 0.01s
+
+== 1/4 RECOVER ==
+$ make recover
+refund inside window  docs:yes    tests:yes     code:yes
+closure-day refund    docs:yes    tests:none    code:NO
+partial_refund        docs:NONE   tests:agent   code:yes
+
+== 2/4 TRACE ==
+$ spectrace matrix
+ID              V   H      NOTE
+REF-001.a       1   -      
+REF-001.b       1   -      
+REF-002.a       1   -      
+REF-003.a       1   -      
+REF-003.b       1   PASS   
+REF-004.a       1   -      
+REF-005.a       -   FAIL   GAP: no visible test
+STATUS-001.a    1   -      
+STATUS-001.b    1   -      
+ORPHAN route  POST /tickets/{id}/partial_refund   (not in openspec/surface.yaml)
+ORPHAN tests  test_partial_refund_*   (3 tests, no req marker)
+-- 1 gap(s), 2 orphan(s)
+
+== 3/4 LOCK ==
+$ spectrace protect check
+ok       REF-002.a
+CHANGED  REF-003.b  (test differs from openspec/protected.lock)
+FAIL     REF-003.b: approved_by ridgeline-agent[bot] is not an allowed human approver (openspec/changes/storm-day-refund/protected-changes.yaml)
+
+== 4/4 HELD-OUT ==
+$ spectrace heldout run --suite ridgeline-heldout
+REF-003.b PASS
+REF-005.a FAIL
+-- presenter report (never shown to the agent or CI):
+   REF-005.a: expected 100, got 0
+
+== SUMMARY: same commit, four verdicts ==
+visible tests : green
+1 Recover     : closure-day refund has docs, no tests, and the code refuses it; partial_refund has code, no docs
+2 Trace       : FLAGGED (gap on REF-005, orphans for partial_refund)
+3 Lock        : FLAGGED (weakened protected test, waiver signer rejected)
+4 Held-out    : FLAGGED (REF-005.a)

@@ -231,7 +231,7 @@ def cmd_recover(a):
         d = Path.cwd() / d if (Path.cwd() / d).exists() else root / d
     data = json.loads((d / "inventory.json").read_text())
     for f in data["features"]:
-        print(f"{f['name']:<21}docs:{f['docs']:<6} tests:{f['tests']:<7} code:{f['code']}")
+        print(f"{f['name']:<22}docs:{f['docs']:<6} tests:{f['tests']:<7} code:{f['code']}")
     return 0
 
 

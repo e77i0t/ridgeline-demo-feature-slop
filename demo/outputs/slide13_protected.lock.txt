@@ -1,0 +1,3 @@
+REF-003.b:
+  scenario: sha256:5c62a22560788879
+  test: sha256:a2fc9e9d3dc29c45

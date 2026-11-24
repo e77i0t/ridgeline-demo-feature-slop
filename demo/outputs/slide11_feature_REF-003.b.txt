@@ -1,0 +1,6 @@
+  @REF-003 @protected
+  Scenario: REF-003.b 47 hours before first lift
+    When the customer requests a refund 47 hours before first lift
+    Then the response status is 409 with error "outside_refund_window"
+    And the ticket status is "ACTIVE"
+

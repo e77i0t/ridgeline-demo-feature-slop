@@ -1,0 +1,3 @@
+ok       REF-002.a
+CHANGED  REF-003.b  (test differs from openspec/protected.lock)
+FAIL     REF-003.b: approved_by ridgeline-agent[bot] is not an allowed human approver (openspec/changes/storm-day-refund/protected-changes.yaml)

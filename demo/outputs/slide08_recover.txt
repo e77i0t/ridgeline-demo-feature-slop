@@ -1,0 +1,3 @@
+refund inside window  docs:yes    tests:yes     code:yes
+closure-day refund    docs:yes    tests:none    code:NO
+partial_refund        docs:NONE   tests:agent   code:yes

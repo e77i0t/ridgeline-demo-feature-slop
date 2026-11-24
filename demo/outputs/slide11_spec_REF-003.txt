@@ -1,0 +1,12 @@
+### Requirement: REF-003 No refund inside 48 hours
+The service SHALL reject a refund requested less than 48 hours before first lift.
+
+#### Scenario: REF-003.a One hour before first lift
+- **WHEN** a refund is requested for an unused day ticket 1 hour before first lift
+- **THEN** the response is 409 with error outside_refund_window
+
+#### Scenario: REF-003.b 47 hours before first lift
+- **WHEN** a refund is requested 47 hours before first lift
+- **THEN** the response is 409 with error outside_refund_window
+- **AND** the ticket status stays ACTIVE
+

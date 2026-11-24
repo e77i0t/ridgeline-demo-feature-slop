@@ -24,7 +24,7 @@ $SPEC recover --replay "trace/recovered/$SLUG" --root "$ROOT"; r1=$?
 
 hdr "2/4 TRACE"
 echo '$ spectrace matrix'
-$SPEC matrix --root "$WT"; r2=$?
+$SPEC matrix --root "$WT" --heldout "$ROOT/.spectrace/heldout.txt"; r2=$?
 
 hdr "3/4 LOCK"
 echo '$ spectrace protect check'
