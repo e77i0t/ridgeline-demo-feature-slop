@@ -1,0 +1,6 @@
+release    tests    orphans  gaps   what the release added
+release-1  8        0        1      clean starting state
+release-2  10       2        1      refund_estimate route + untagged tests
+release-3  10       3        1      transfer route, no tests
+release-4  11       5        1      refund_reason route tagged with made-up REF-006
+release-5  14       7        1      partial_refund route + untagged tests

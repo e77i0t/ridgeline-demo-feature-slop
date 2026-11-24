@@ -1,0 +1,7 @@
+[
+  {"release": "release-1", "visible_tests": 8, "orphans": 0, "gaps": 1},
+  {"release": "release-2", "visible_tests": 10, "orphans": 2, "gaps": 1},
+  {"release": "release-3", "visible_tests": 10, "orphans": 3, "gaps": 1},
+  {"release": "release-4", "visible_tests": 11, "orphans": 5, "gaps": 1},
+  {"release": "release-5", "visible_tests": 14, "orphans": 7, "gaps": 1}
+]

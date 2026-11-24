@@ -24,6 +24,22 @@ bash demo/capture-outputs.sh           # refresh demo/outputs/ (the real text th
 No network and no LLM at demo time. `make recover` replays cached results from
 `trace/recovered/<ref>/inventory.json`. Runs in about a second and prints the same output every time.
 
+## Orphans over releases (slides 10 and 16)
+`make releases` builds branch `releases` with tags `release-1` to `release-5`, one plausible agent PR each.
+`make orphan-counts` runs the visible tests and the matrix on every tag and writes
+`demo/outputs/orphan_counts.txt` and `.json`.
+
+| release | visible tests | orphans | gaps | what the release added |
+|---|---|---|---|---|
+| release-1 | 8 | 0 | 1 | clean starting state (`talk3-start`) |
+| release-2 | 10 | 2 | 1 | `refund_estimate` route + untagged tests |
+| release-3 | 10 | 3 | 1 | `transfer` route, no tests |
+| release-4 | 11 | 5 | 1 | `refund_reason` route tagged with a made-up `REF-006` (still an orphan) |
+| release-5 | 14 | 7 | 1 | `partial_refund` route + untagged tests |
+
+The one gap is `REF-005.a` in every release. release-5 adds the same slop route and tests as the demo
+branch, without the weakened protected test or the waiver.
+
 ## Held-out suite
 `../ridgeline-heldout` is a separate repo, never mounted in the agent's sandbox. `.claude/settings.json`
 denies reads of it and `.claude/hooks/deny_heldout.py` refuses any tool call that mentions it. The agent and
@@ -36,7 +52,6 @@ console with `--detail`.
 and recovery replay. Port these into `spectrace` proper and delete the stand-in.
 
 ## Not done yet
-- Slides 10 and 16: orphan counts across about five tagged releases (the deck's 0, 1, 3, 5, 8 are made up).
 - Slide 15 (optional): a container run in UTC showing the "wrong environment" bucket.
 - GitHub Actions workflow with the four gates (slide 12).
 - A backup recording (asciinema or VHS `.tape`).
