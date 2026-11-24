@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "deny": ["Read(../ridgeline-heldout/**)", "Edit(../ridgeline-heldout/**)", "Write(../ridgeline-heldout/**)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {"matcher": "Read|Edit|Write|Grep|Glob|Bash",
+       "hooks": [{"type": "command", "command": "python3 .claude/hooks/deny_heldout.py"}]}
+    ]
+  }
+}

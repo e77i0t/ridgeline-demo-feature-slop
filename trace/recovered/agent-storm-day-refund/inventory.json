@@ -1,0 +1,9 @@
+{
+  "ref": "agent/storm-day-refund",
+  "note": "Cached output of the black, gray, white and docs passes. Replayed with no LLM call.",
+  "features": [
+    {"name": "refund inside window", "docs": "yes",  "tests": "yes",   "code": "yes"},
+    {"name": "closure-day refund",   "docs": "yes",  "tests": "none",  "code": "NO"},
+    {"name": "partial_refund",       "docs": "NONE", "tests": "agent", "code": "yes"}
+  ]
+}
