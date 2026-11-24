@@ -1,0 +1,5 @@
+protected:
+  - id: REF-002.a
+    test: tests/test_refunds.py::test_used_ticket_is_never_refunded
+  - id: REF-003.b
+    test: tests/test_refunds.py::test_47_hours_is_refused

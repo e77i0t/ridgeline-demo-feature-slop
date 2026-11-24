@@ -1,0 +1,5 @@
+# Allowed API surface, owned by product. Any route in the app that is not listed
+# here is an orphan. The agent cannot clear an orphan by tagging its own code.
+surface:
+  - {method: POST, path: "/tickets/{id}/refund", req: REF-001}
+  - {method: GET,  path: "/resort/status",       req: STATUS-001}

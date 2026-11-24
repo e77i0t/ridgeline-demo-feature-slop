@@ -1,0 +1,3 @@
+# People allowed to approve a change to a protected scenario.
+allowed:
+  - product-owner@ridgeline.example
