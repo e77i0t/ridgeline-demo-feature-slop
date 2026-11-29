@@ -9,7 +9,7 @@ trap 'git worktree remove --force "$WT" >/dev/null 2>&1' EXIT
 rm -rf .spectrace
 $SPEC heldout run --suite "$ROOT/../ridgeline-heldout" --ref "$REF" --root "$ROOT" --detail > $O/heldout.txt
 (cd "$WT" && python3 -m pytest -q 2>&1 | tail -2) > $O/slide02_pytest.txt
-$SPEC recover --replay "trace/recovered/$SLUG" --root "$ROOT" > $O/slide08_recover.txt
+$SPEC discover --replay "trace/discovered/$SLUG" --root "$ROOT" > $O/slide08_discover.txt
 $SPEC matrix --root "$WT" --heldout "$ROOT/.spectrace/heldout.txt" > $O/slide09_matrix.txt
 $SPEC protect check --root "$WT" > $O/slide13_protect_check.txt
 git show talk3-start:openspec/specs/refunds/spec.md | awk '/^### Requirement: REF-003/{f=1} /^### Requirement: REF-004/{f=0} f' > $O/slide11_spec_REF-003.txt

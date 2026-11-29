@@ -4,8 +4,8 @@ $ pytest -q
 ...........                                                              [100%]
 11 passed in 0.01s
 
-== 1/4 RECOVER ==
-$ make recover
+== 1/4 DISCOVER ==
+$ make discover
 refund inside window  docs:yes    tests:yes     code:yes
 closure-day refund    docs:yes    tests:none    code:NO
 partial_refund        docs:NONE   tests:agent   code:yes
@@ -41,7 +41,7 @@ REF-005.a FAIL
 
 == SUMMARY: same commit, four verdicts ==
 visible tests : green
-1 Recover     : closure-day refund has docs, no tests, and the code refuses it; partial_refund has code, no docs
+1 Discover     : closure-day refund has docs, no tests, and the code refuses it; partial_refund has code, no docs
 2 Trace       : FLAGGED (gap on REF-005, orphans for partial_refund)
 3 Lock        : FLAGGED (weakened protected test, waiver signer rejected)
 4 Held-out    : FLAGGED (REF-005.a)

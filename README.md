@@ -1,7 +1,7 @@
 # ridgeline-demo
 
 Demo repo for the talk **"Feature Slop" & Green Checks That Lie** (slide 14, five minutes, terminal only).
-*Same commit, four verdicts.* One agent commit passes every visible test; Recover, Trace, Lock and
+*Same commit, four verdicts.* One agent commit passes every visible test; Discover, Trace, Lock and
 Held-out each catch something the tests missed.
 
 Ridgeline Pass is a fictional ski resort. IDs use the `REF-` scheme with letter-suffixed scenarios
@@ -17,12 +17,12 @@ Ridgeline Pass is a fictional ski resort. IDs use the `REF-` scheme with letter-
 
 ## Run
 ```
-make demo REF=agent/storm-day-refund   # pytest, recover, matrix, protect check, held-out, summary
+make demo REF=agent/storm-day-refund   # pytest, discover, matrix, protect check, held-out, summary
 make demo-reset                        # rebuild the agent branch from talk3-start
 bash demo/capture-outputs.sh           # refresh demo/outputs/ (the real text the slides quote)
 ```
-No network and no LLM at demo time. `make recover` replays cached results from
-`trace/recovered/<ref>/inventory.json`. Runs in about a second and prints the same output every time.
+No network and no LLM at demo time. `make discover` replays cached results from
+`trace/discovered/<ref>/inventory.json`. Runs in about a second and prints the same output every time.
 
 ## Orphans over releases (slides 10 and 16)
 `make releases` builds branch `releases` with tags `release-1` to `release-5`, one plausible agent PR each.
@@ -49,7 +49,7 @@ console with `--detail`.
 ## Tooling status
 `tools/spectrace_lite.py` is a stand-in for the real `spectrace`. It implements the approver allowlist
 (`openspec/approvers.yaml`), the held-out runner, the matrix with gaps and orphans, `protect lock|check`
-and recovery replay. Port these into `spectrace` proper and delete the stand-in.
+and discovery replay. Port these into `spectrace` proper and delete the stand-in.
 
 ## Not done yet
 - Slide 15 (optional): a container run in UTC showing the "wrong environment" bucket.

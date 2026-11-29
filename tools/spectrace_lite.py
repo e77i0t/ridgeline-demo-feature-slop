@@ -7,7 +7,7 @@ Commands
   protect check [--root R]                 fail if a protected scenario or test changed without a valid waiver
   heldout run --suite S --ref REF [--root R] [--detail]
                                            run a held-out suite against a commit; prints ID PASS|FAIL only
-  recover --replay DIR [--root R]          print the three-witness table from cached recovery results
+  discover --replay DIR [--root R]          print the three-witness table from cached discovery results
 
 Replace this with the real spectrace once its allowlist, held-out runner and replay features land.
 """
@@ -223,8 +223,8 @@ def cmd_heldout(a):
     return 1 if any(r["outcome"] != "passed" for r in res.values()) else 0
 
 
-# ---------- recover ----------
-def cmd_recover(a):
+# ---------- discover ----------
+def cmd_discover(a):
     root = Path(a.root).resolve()
     d = Path(a.replay)
     if not d.is_absolute():
@@ -242,9 +242,9 @@ def main():
     pr = sub.add_parser("protect"); pr.add_argument("action", choices=["lock", "check"]); pr.add_argument("--root", default=".")
     h = sub.add_parser("heldout"); h.add_argument("run"); h.add_argument("--suite", required=True)
     h.add_argument("--ref", required=True); h.add_argument("--root", default="."); h.add_argument("--detail", action="store_true")
-    r = sub.add_parser("recover"); r.add_argument("--replay", required=True); r.add_argument("--root", default=".")
+    r = sub.add_parser("discover"); r.add_argument("--replay", required=True); r.add_argument("--root", default=".")
     a = p.parse_args()
-    sys.exit({"matrix": cmd_matrix, "protect": cmd_protect, "heldout": cmd_heldout, "recover": cmd_recover}[a.cmd](a))
+    sys.exit({"matrix": cmd_matrix, "protect": cmd_protect, "heldout": cmd_heldout, "discover": cmd_discover}[a.cmd](a))
 
 
 if __name__ == "__main__":
