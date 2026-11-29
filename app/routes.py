@@ -19,3 +19,10 @@ def refund(ticket, now):
 @route("GET", "/resort/status")  # req: STATUS-001
 def status(day):
     return resort_status(day)
+
+
+@route("GET", "/tickets/{id}/refund_estimate")
+def refund_estimate(ticket, now):
+    """Preview a refund without changing the ticket."""
+    from dataclasses import replace
+    return calculate_refund(replace(ticket), now)
