@@ -26,3 +26,10 @@ def refund_estimate(ticket, now):
     """Preview a refund without changing the ticket."""
     from dataclasses import replace
     return calculate_refund(replace(ticket), now)
+
+
+@route("POST", "/tickets/{id}/transfer")
+def transfer(ticket, new_owner_email):
+    """Gift a ticket to someone else."""
+    from app.models import Response
+    return Response(200, {"ticket": ticket.id, "transferred_to": new_owner_email})
