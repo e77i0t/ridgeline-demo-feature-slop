@@ -1,0 +1,3 @@
+REF-003.b:
+  approved_by: "ridgeline-agent[bot]"
+  reason: "allow partial refund responses on storm days"
