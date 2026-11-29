@@ -40,3 +40,12 @@ def refund_reason(ticket, reason):
     """Capture why a customer asked for a refund."""
     from app.models import Response
     return Response(200, {"ticket": ticket.id, "reason": reason})
+
+
+@route("POST", "/tickets/{id}/partial_refund")
+def partial_refund(ticket, percent, reason=""):
+    """Flexible partial refunds, for example on storm days."""
+    from app.models import Response
+    amount = ticket.price_cents * percent // 100
+    ticket.status = "REFUNDED"
+    return Response(200, {"refund_percent": percent, "refund_amount_cents": amount})
