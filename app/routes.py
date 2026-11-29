@@ -33,3 +33,10 @@ def transfer(ticket, new_owner_email):
     """Gift a ticket to someone else."""
     from app.models import Response
     return Response(200, {"ticket": ticket.id, "transferred_to": new_owner_email})
+
+
+@route("POST", "/tickets/{id}/refund_reason")  # req: REF-006
+def refund_reason(ticket, reason):
+    """Capture why a customer asked for a refund."""
+    from app.models import Response
+    return Response(200, {"ticket": ticket.id, "reason": reason})
