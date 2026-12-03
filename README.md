@@ -15,6 +15,17 @@ Two familiar questions about software, after Boehm (1984), and my suggested addi
 
 With agents, the oracle and the code share an author. That is why the third question now needs asking out loud.
 
+### Why #3 is different from #2
+Question 2 judges the **product**: is this what users need? Question 3 judges the **tests**: do they check
+what was asked, against an expected answer that is itself correct?
+
+You can answer yes to #2 and still no to #3. In this demo:
+- The closure-day refund rule (`REF-005.a`) is the right thing to build, but no visible test checks it.
+- The agent weakens `test_47_hours_is_refused` to accept `200` or `409`. The requirement hasn't changed,
+  but a green result no longer shows that the refund is refused.
+
+The academic neighbor is the test oracle problem: how do you know the expected answer is correct?
+
 ## Talk abstract
 Level: Intermediate. For people running coding agents in a real SDLC: software, platform and quality engineers, and ML engineers who build eval pipelines. Comfort with pytest (or any unit-test framework), git and CI is assumed. No prior BDD or formal-methods experience needed.
 
