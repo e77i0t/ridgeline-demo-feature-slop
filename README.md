@@ -1,6 +1,39 @@
-# ridgeline-demo
+# ridgeline-demo-feature-slop
 
-Demo repo for the talk **"Feature Slop" & Green Checks That Lie** (slide 14, five minutes, terminal only).
+Demo repo for the talk **"Feature Slop" & Green Checks That Lie: An Open Framework for Testing What Your Coding Agent Built** by Elliot Sequeira, at the
+[Colorado Applied Machine Learning Mini Conference](https://amlcoftherockies.org/conferences/mini-conference).
+
+## What is feature slop?
+> **Feature slop:** behaviour that shipped without a requirement, made to look legitimate by green tests.
+
+## A third question
+Two familiar questions about software, after Boehm (1984), and my suggested addition:
+
+1. Are we building the product right? (verification)
+2. Are we building the right product? (validation)
+3. **Did we test the right thing?** (my proposed addition)
+
+With agents, the oracle and the code share an author. That is why the third question now needs asking out loud.
+
+## Talk abstract
+Level: Intermediate. For people running coding agents in a real SDLC: software, platform and quality engineers, and ML engineers who build eval pipelines. Comfort with pytest (or any unit-test framework), git and CI is assumed. No prior BDD or formal-methods experience needed.
+
+Coding agents now write the spec, the code and the tests, so a wrong assumption travels through all three and arrives as a green check. A testing vendor's own October 2026 list of the top 10 generative AI testing tools describes nine kinds of AI in testing: generate, automate, self-heal, select, predict, triage, and more. None of them asks whether the agent built more than we asked for ("AI feature slop"). None asks whether a passing test means what we think it means. The list's own limitations section admits generated tests can "appear valid without proving the expected outcome." Its fix is to have a human review them.
+
+This talk fills that gap with an open, tool-neutral framework and a working demo repo. The example is a fictional ski-resort ticket service. It has a refund-window rule that no test could catch, because nobody ever wrote the rule down. It also has a partial_refund endpoint that an agent added "for flexibility" and that nobody requested. We walk four questions in code:
+
+Detect what this version actually does. Recover behavior black box → gray box → white box → docs, and treat docs, tests and code as three witnesses whose disagreements are the findings.
+
+Separate requested features from feature slop. A requirement × test-pyramid trace matrix, built in CI, flags gaps (a requirement with no test) and orphans (a test or endpoint with no requirement).
+
+Normalize requirements into Gherkin-style OpenSpec scenarios with stable IDs. Protect the scenarios that matter: the agent cannot edit or add tests on a protected ID without a human-signed waiver, and held-out tests stay invisible to it.
+
+Compound the result. A refinement loop checks each new requirement against the spec library, and production failures are triaged as wrong spec, wrong implementation, wrong test or wrong environment.
+
+We close with a third question added to Boehm's verification-and-validation pair: did we test the right thing? It comes with a taxonomy of the ways a green test lies, and what catches each one.
+
+## About the demo
+Used on slide 14 of the talk (five minutes, terminal only).
 *Same commit, four verdicts.* One agent commit passes every visible test; Discover, Trace, Lock and
 Held-out each catch something the tests missed.
 
