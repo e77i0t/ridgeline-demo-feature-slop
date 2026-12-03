@@ -23,7 +23,7 @@ product, so a product can be the right one while its tests check the wrong thing
 You can answer yes to validation and still no to the third question. In this demo:
 - The closure-day refund rule (`REF-005.a`) is the right thing to build, but no visible test checks it.
 - The agent weakens `test_47_hours_is_refused` to accept `200` or `409`. The requirement hasn't changed,
-  but a green result no longer shows that the refund is refused.
+  but a green result no longer shows that the request gets a `409`.
 
 The academic neighbor is the test oracle problem: how do you know the expected answer is correct?
 
