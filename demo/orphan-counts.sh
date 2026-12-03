@@ -5,6 +5,9 @@ set -u
 cd "$(dirname "$0")/.."
 ROOT=$(pwd); SPEC="python3 $ROOT/tools/spectrace_lite.py"; O=demo/outputs
 mkdir -p $O
+for n in 1 2 3 4 5; do
+  git rev-parse -q --verify "release-$n^{commit}" >/dev/null || { echo "missing tag release-$n; run make releases" >&2; exit 2; }
+done
 OUT=$O/orphan_counts.txt; JSON=$O/orphan_counts.json
 printf '%-10s %-8s %-8s %-6s %s\n' release tests orphans gaps "what the release added" > $OUT
 echo '[' > $JSON

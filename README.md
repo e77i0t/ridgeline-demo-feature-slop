@@ -61,10 +61,11 @@ Ridgeline Pass is a fictional ski resort. IDs use the `REF-` scheme with letter-
   waiver whose `approved_by` is the bot. Closure-day refunds still return 409.
 
 ## Run
-After cloning, create the local agent branch once: `git branch agent/storm-day-refund origin/agent/storm-day-refund`.
+Needs Python 3, git, make and bash: `python3 -m pip install -r requirements.txt`.
 
-**Public clones:** the held-out suite is private and not included. Without it, step 4 stops with a
-`FileNotFoundError`, and the summary line for step 4 does not reflect a real run.
+**Public clones:** the held-out suite is private and not included, so step 4 reports `NOT RUN`.
+If you have your own suite, point `HELDOUT_SUITE` at it. `make matrix` on `main` exits non-zero
+on purpose: `REF-005.a` is a real gap in the starting state.
 
 ```
 make demo REF=agent/storm-day-refund   # pytest, discover, matrix, protect check, held-out, summary

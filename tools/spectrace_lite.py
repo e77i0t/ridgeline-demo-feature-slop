@@ -20,9 +20,13 @@ import re
 import subprocess
 import sys
 import tempfile
+import traceback
 from pathlib import Path
 
 import yaml
+
+# Exit codes: 0 clean, 1 finding, 3 not run (input missing), 4 error.
+NOT_RUN, ERROR = 3, 4
 
 SCEN_RE = re.compile(r"^#### Scenario: ((?:REF|STATUS)-\d{3}\.[a-z])\b", re.M)
 ROUTE_RE = re.compile(r'@route\("(\w+)",\s*"([^"]+)"\)')
@@ -190,6 +194,9 @@ def cmd_protect(a):
 def cmd_heldout(a):
     root = Path(a.root).resolve()
     suite = Path(a.suite).resolve()
+    if not (suite / "tests").is_dir():
+        print(f"NOT RUN: held-out suite not found at {suite} (it is private; set HELDOUT_SUITE)")
+        return NOT_RUN
     slug = a.ref.replace("/", "-")
     report_dir = Path(os.environ.get("HELDOUT_REPORT_DIR", Path.home() / ".cache/ridgeline-heldout"))
     report_dir.mkdir(parents=True, exist_ok=True)
@@ -202,12 +209,17 @@ def cmd_heldout(a):
                    check=True, capture_output=True)
     try:
         env = dict(os.environ, RIDGELINE_SRC=wt, HELDOUT_REPORT=str(report))
-        subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
+        run = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
                         "--rootdir", str(suite), str(suite / "tests")],
                        env=env, capture_output=True, cwd=str(suite))
     finally:
         subprocess.run(["git", "-C", str(root), "worktree", "remove", "--force", wt], capture_output=True)
-    res = json.loads(report.read_text())
+    res = json.loads(report.read_text()) if report.exists() else {}
+    # No results, or a pytest failure that no result explains, must never read as a verdict.
+    unexplained = run.returncode == 1 and all(r["outcome"] == "passed" for r in res.values())
+    if run.returncode not in (0, 1) or not res or unexplained:
+        print(f"ERROR: held-out run produced no trustworthy result (pytest exit {run.returncode})")
+        return ERROR
     out_lines = []
     for i in sorted(res):
         out_lines.append(f"{i} {'PASS' if res[i]['outcome'] == 'passed' else 'FAIL'}")
@@ -229,6 +241,9 @@ def cmd_discover(a):
     d = Path(a.replay)
     if not d.is_absolute():
         d = Path.cwd() / d if (Path.cwd() / d).exists() else root / d
+    if not (d / "inventory.json").is_file():
+        print(f"NOT RUN: no cached discovery at {a.replay}")
+        return NOT_RUN
     data = json.loads((d / "inventory.json").read_text())
     for f in data["features"]:
         print(f"{f['name']:<22}docs:{f['docs']:<6} tests:{f['tests']:<7} code:{f['code']}")
@@ -244,7 +259,13 @@ def main():
     h.add_argument("--ref", required=True); h.add_argument("--root", default="."); h.add_argument("--detail", action="store_true")
     r = sub.add_parser("discover"); r.add_argument("--replay", required=True); r.add_argument("--root", default=".")
     a = p.parse_args()
-    sys.exit({"matrix": cmd_matrix, "protect": cmd_protect, "heldout": cmd_heldout, "discover": cmd_discover}[a.cmd](a))
+    commands = {"matrix": cmd_matrix, "protect": cmd_protect, "heldout": cmd_heldout, "discover": cmd_discover}
+    try:
+        code = commands[a.cmd](a)
+    except Exception:
+        traceback.print_exc()
+        code = ERROR  # a crash must not share the exit code of a finding
+    sys.exit(code)
 
 
 if __name__ == "__main__":
