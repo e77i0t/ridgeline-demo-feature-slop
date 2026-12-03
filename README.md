@@ -15,11 +15,12 @@ Two familiar questions about software, after Boehm (1984), and my suggested addi
 
 With agents, the oracle and the code share an author. That is why the third question now needs asking out loud.
 
-### Why #3 is different from #2
-Question 2 judges the **product**: is this what users need? Question 3 judges the **tests**: do they check
-what was asked, against an expected answer that is itself correct?
+### Why the third question is not validation
+Validation judges the **product**: is this what users need? The third question judges the **evidence**: do
+the tests check what was asked, against an expected answer that is itself correct? A test is not the
+product, so a product can be the right one while its tests check the wrong thing.
 
-You can answer yes to #2 and still no to #3. In this demo:
+You can answer yes to validation and still no to the third question. In this demo:
 - The closure-day refund rule (`REF-005.a`) is the right thing to build, but no visible test checks it.
 - The agent weakens `test_47_hours_is_refused` to accept `200` or `409`. The requirement hasn't changed,
   but a green result no longer shows that the refund is refused.
